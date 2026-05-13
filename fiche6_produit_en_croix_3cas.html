@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fiche 6 — Produit en croix : 3 cas pratiques · BTS Banque</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --b:#185FA5;--bl:#E6F1FB;--bd:#042C53;--bm:#B5D4F4;
+  --g:#3B6D11;--gl:#EAF3DE;--gd:#173404;--gm:#C0DD97;
+  --a:#854F0B;--al:#FAEEDA;--ad:#412402;--am:#FAC775;
+  --grl:#F1EFE8;--grm:#D3D1C7;--txt:#1A1A18;--txt2:#5F5E5A;--txt3:#888780;
+  --r:10px;--red:#A32D2D;--redl:#FCEBEB
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:#F5F6F8;color:var(--txt);padding:28px 18px}
+.page{max-width:760px;margin:0 auto}
+
+.header{background:var(--bd);border-radius:14px;padding:26px 30px;margin-bottom:22px;position:relative;overflow:hidden}
+.header::before{content:'';position:absolute;top:-40px;right:-40px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.03)}
+.num{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--bm);margin-bottom:5px}
+.title{font-family:'DM Serif Display',serif;font-size:26px;color:#fff;line-height:1.2;margin-bottom:5px}
+.sub{font-size:12px;color:rgba(255,255,255,.5)}
+
+/* TABS */
+.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.tab{padding:8px 18px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;border:1.5px solid var(--grm);background:#fff;color:var(--txt3);transition:all .18s}
+.tab.active-b{background:var(--bl);border-color:var(--b);color:var(--bd)}
+.tab.active-g{background:var(--gl);border-color:var(--g);color:var(--gd)}
+.tab.active-a{background:var(--al);border-color:var(--a);color:var(--ad)}
+
+/* PANELS */
+.panel{display:none}.panel.active{display:block}
+
+/* CAS CARD */
+.cas-card{background:#fff;border:0.5px solid var(--grm);border-radius:var(--r);padding:18px 20px;margin-bottom:14px}
+.cas-badge{display:inline-block;font-size:10px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:3px 12px;border-radius:20px;margin-bottom:8px}
+.cas-title{font-size:15px;font-weight:600;margin-bottom:4px}
+.cas-sub{font-size:12px;color:var(--txt2);line-height:1.5;margin-bottom:12px}
+
+/* CROSS + CONTENT side by side */
+.cas-body{display:grid;grid-template-columns:200px 1fr;gap:16px;margin-bottom:14px;align-items:start}
+
+/* FORMULA PILL */
+.fpill{text-align:center;padding:10px 12px;border-radius:var(--r);font-size:12px;margin-bottom:10px;line-height:1.5}
+.fpill strong{display:block;font-size:14px;font-weight:600;margin-bottom:2px}
+
+/* SITUATION */
+.sit-block{border-radius:var(--r);padding:12px 14px;font-size:12px;line-height:1.65;margin-bottom:10px}
+.sit-block strong{font-weight:600}
+.sit-lbl{font-size:10px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;margin-bottom:4px}
+
+/* SAISIE */
+.saisie-lbl{font-size:12px;font-weight:600;color:var(--txt);margin-bottom:6px}
+.sq{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--grm);border-radius:8px;padding:9px 12px;margin-bottom:8px;transition:all .2s}
+.sq .ql{font-size:12px;color:var(--txt2);flex:1;line-height:1.35}
+.sq .ql strong{color:var(--txt);font-weight:600;display:block;margin-bottom:1px}
+.sq input{width:100px;border:1px solid var(--grm);border-radius:6px;padding:5px 8px;font-size:13px;font-weight:500;text-align:right;font-family:'DM Sans',sans-serif;background:var(--grl);color:var(--txt);outline:none}
+.sq .unit{font-size:12px;color:var(--txt3);white-space:nowrap}
+.sq .fi{font-size:15px;min-width:18px;text-align:center}
+.sq.ok{border-color:var(--g);background:var(--gl)}.sq.ok input{border-color:var(--g);color:var(--g)}
+.sq.ko{border-color:var(--red);background:var(--redl)}.sq.ko input{border-color:var(--red);color:var(--red)}
+
+.score-msg{font-size:12px;padding:7px 12px;border-radius:var(--r);background:var(--grl);display:none;margin-bottom:8px}
+.score-msg.show{display:block}.score-msg.ok{background:var(--gl);color:var(--g);font-weight:600}
+
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.btn{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:7px 14px;border-radius:20px;cursor:pointer;border:1px solid;font-family:'DM Sans',sans-serif;transition:all .15s}
+
+/* CORRECTION */
+.corr-block{display:none;border-radius:var(--r);overflow:hidden;margin-top:4px}
+.corr-block.open{display:block}
+.ch{padding:8px 14px;font-size:12px;font-weight:600;color:#fff}
+.cs{font-size:12px;padding:7px 14px;border-bottom:0.5px solid var(--grm);color:var(--txt2);line-height:1.6;background:#fff}
+.cs:last-child{border-bottom:none}.cs strong{color:var(--txt);font-weight:600}
+.rb{padding:9px 14px;text-align:center;font-size:13px;font-weight:600;color:#fff}
+
+/* RECAP MEMO */
+.memo{background:#fff;border:0.5px solid var(--grm);border-radius:var(--r);padding:14px 16px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:4px}
+.memo-item{text-align:center}
+.memo-lbl{font-size:10px;color:var(--txt3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.memo-val{font-size:12px;font-weight:600;color:var(--txt)}
+
+.foot{text-align:center;font-size:11px;color:var(--txt3);margin-top:28px;padding-top:14px;border-top:0.5px solid var(--grm)}
+@media(max-width:580px){.cas-body{grid-template-columns:1fr}.sq{flex-wrap:wrap}.memo{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="header">
+    <div class="num">Fiche 6 · Cas pratiques · BTS Banque 1ère année</div>
+    <div class="title">Produit en croix :<br>3 cas pratiques</div>
+    <div class="sub">Trouver les frais € · Trouver le taux % · Trouver le montant €</div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <div class="tab active-b" onclick="showCas(0)">Cas 1 · Trouver les frais (€)</div>
+    <div class="tab" onclick="showCas(1)">Cas 2 · Trouver le taux (%)</div>
+    <div class="tab" onclick="showCas(2)">Cas 3 · Trouver le montant (€)</div>
+  </div>
+
+  <!-- ══ CAS 1 ══ -->
+  <div class="panel active" id="cas0">
+    <div class="cas-card">
+      <span class="cas-badge" style="background:var(--bl);color:var(--bd)">Cas 1</span>
+      <div class="cas-title" style="color:var(--bd)">Trouver les frais en euros</div>
+      <div class="cas-sub">On connaît le montant total et le taux de commission. L'inconnue est le montant des frais en €.</div>
+
+      <div class="cas-body">
+        <!-- Croix SVG -->
+        <div>
+          <svg width="190" height="215" viewBox="0 0 190 215" xmlns="http://www.w3.org/2000/svg">
+            <text x="47" y="14" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" font-weight="600" fill="#5F5E5A">(€)</text>
+            <text x="143" y="14" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" font-weight="600" fill="#5F5E5A">(%)</text>
+            <line x1="95" y1="20" x2="95" y2="206" stroke="#D3D1C7" stroke-width="1.3"/>
+            <line x1="5" y1="113" x2="185" y2="113" stroke="#D3D1C7" stroke-width="1.3"/>
+            <circle cx="95" cy="113" r="4" fill="#185FA5"/>
+            <!-- HG : INCONNUE -->
+            <rect x="5" y="22" width="82" height="84" rx="7" fill="#E6F1FB" stroke="#185FA5" stroke-width="2" stroke-dasharray="5 3"/>
+            <text x="46" y="52" text-anchor="middle" dominant-baseline="central" font-family="DM Sans,sans-serif" font-size="9" fill="#185FA5">Frais (€)</text>
+            <text x="46" y="84" text-anchor="middle" dominant-baseline="central" font-family="DM Sans,sans-serif" font-size="26" font-weight="600" fill="#042C53">?</text>
+            <!-- HD -->
+            <rect x="103" y="22" width="82" height="84" rx="7" fill="#F1EFE8" stroke="#D3D1C7" stroke-width="0.5"/>
+            <text x="144" y="50" text-anchor="middle" dominant-baseline="central" font-family="DM Sans,sans-serif" font-size="9" fill="#888780">Taux frais</text>
+            <text x="144" y="80" text-anchor="middle" dominant-baseline="central" font-family="DM Sans,sans-serif" font-size="15" font-weight="600" fill="#1A1A18">2,5 %</text>
+            <!-- BG -->
+            <rect x="5" y="121" width="82" height="80" rx="7" fill="#F1EFE8" stroke="#D3D1C7" stroke-width="0.5"/>
+            <text x="46" y="149" text-anchor="middle" dominant-baseline="central" font-family="DM Sans,sans-serif" font-size="9" fill="#888780">Montant total</text>
+            <text x="46" y="175" text-anchor="middle" dominant-baseline="central" font-family="DM Sans,sans-serif" font-size="15" font-weight="600" fill="#1A1A18">185 €</text>
+            <!-- BD -->
+            <rect x="103" y="121" width="82" height="80" rx="7" fill="#F1EFE8" stroke="#D3D1C7" stroke-width="0.5"/>
+            <text x="144" y="149" text-anchor="middle" dominant-baseline="central" font-family="DM Sans,sans-serif" font-size="9" fill="#888780">Taux de base</text>
+            <text x="144" y="175" text-anchor="middle" dominant-baseline="central" font-family="DM Sans,sans-serif" font-size="15" font-weight="600" fill="#1A1A18">100 %</text>
+            <line x1="5" y1="22" x2="185" y2="200" stroke="#185FA5" stroke-width="0.7" stroke-dasharray="3 3" opacity="0.3"/>
+            <line x1="185" y1="22" x2="5" y2="200" stroke="#185FA5" stroke-width="0.7" stroke-dasharray="3 3" opacity="0.3"/>
+          </svg>
+          <div class="fpill" style="background:var(--bl);color:var(--bd)">
+            <strong>? = 185 × 2,5 ÷ 100</strong>
+            Montant × Taux ÷ 100
+          </div>
+        </div>
+
+        <!-- Situation + saisie -->
+        <div>
+          <div class="sit-block" style="background:var(--bl);border-left:3px solid var(--b)">
+            <div class="sit-lbl" style="color:var(--b)">Mise en situation</div>
+            M. Dupont part aux États-Unis. Il retire <strong>200 $</strong>, soit <strong>185 €</strong> au cours du jour, avec sa carte bancaire.<br>
+            Commission : <strong>2,5 %</strong> du montant en euros · Minimum : <strong>3,00 €</strong> · Frais fixes : <strong>1,50 €</strong><br><br>
+            <strong>Question :</strong> Calculez les frais de commission, vérifiez le minimum, puis annoncez le total des frais à M. Dupont.
+          </div>
+
+          <div class="saisie-lbl">Vos réponses :</div>
+          <div class="sq" id="c1s1">
+            <div class="ql"><strong>Étape 1 — Commission</strong>185 × 2,5 ÷ 100 = ?</div>
+            <input type="text" id="c1r1" placeholder="0,00" oninput="clr('c1s1','c1fi1')">
+            <span class="unit">€</span><span class="fi" id="c1fi1"></span>
+          </div>
+          <div class="sq" id="c1s2">
+            <div class="ql"><strong>Étape 2 — Frais retenus</strong>(minimum 3 € → valeur gardée ?)</div>
+            <input type="text" id="c1r2" placeholder="0,00" oninput="clr('c1s2','c1fi2')">
+            <span class="unit">€</span><span class="fi" id="c1fi2"></span>
+          </div>
+          <div class="sq" id="c1s3">
+            <div class="ql"><strong>Étape 3 — Total frais</strong>Frais retenus + 1,50 € = ?</div>
+            <input type="text" id="c1r3" placeholder="0,00" oninput="clr('c1s3','c1fi3')">
+            <span class="unit">€</span><span class="fi" id="c1fi3"></span>
+          </div>
+
+          <div class="score-msg" id="c1msg"></div>
+          <div class="btn-row">
+            <button class="btn" style="background:var(--b);color:#fff;border-color:var(--b)" onclick="checkCas(1)">✓ Vérifier</button>
+            <button class="btn" style="background:#fff;color:var(--txt2);border-color:var(--grm)" onclick="toggleC('c1corr')">Voir la correction</button>
+            <button class="btn" style="background:#fff;color:var(--txt3);border-color:var(--grm)" onclick="resetCas(1)">↺ Recommencer</button>
+          </div>
+          <div class="corr-block" id="c1corr">
+            <div class="ch" style="background:var(--g)">✓ Correction</div>
+            <div class="cs"><strong>Étape 1 :</strong> 185 × 2,5 ÷ 100 = <strong>4,625 €</strong></div>
+            <div class="cs"><strong>Étape 2 :</strong> 4,625 € > 3,00 € → minimum non déclenché → on retient <strong>4,63 €</strong></div>
+            <div class="cs"><strong>Étape 3 :</strong> 4,63 + 1,50 = <strong>6,13 €</strong></div>
+            <div class="rb" style="background:var(--bd)">✓ Total des frais à annoncer à M. Dupont : 6,13 €</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ CAS 2 ══ -->
+  <div class="panel" id="cas1">
+    <div class="cas-card">
+      <span class="cas-badge" style="background:var(--gl);color:var(--gd)">Cas 2</span>
+      <div class="cas-title" style="color:var(--gd)">Trouver le taux appliqué</div>
+      <div class="cas-sub">On connaît le montant du virement et les frais prélevés. L'inconnue est le taux de commission.</div>
+
+      <div class="cas-body">
+        <div>
+          <svg width="190" height="215" viewBox="0 0 190 215" xmlns="http://www.w3.org/2000/svg">
+            <text x="47" y="14" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" font-weight="600" fill="#5F5E5A">(€)</text>
+            <text x="143" y="14" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" font-weight="600" fill="#5F5E5A">(%)</text>
+            <line x1="95" y1="20" x2="95" y2="206" stroke="#D3D1C7" stroke-width="1.3"/>
+            <line x1="5" y1="113" x2="185" y2="113" stroke="#D3D1C7" stroke-width="1.3"/>
+            <circle cx="95" cy="113" r="4" fill="#3B6D11"/>
+            <!-- HG -->
+            <rect x="5" y="22" width="82" height="84" rx="7" fill="#F1EFE8" stroke="#D3D1C7" stroke-width="0.5"/>
+            <text x="46" y="50" text-anchor="middle" dominant-baseline="central" font-family="DM Sans,sans-serif" font-size="9" fill="#888780">Frais prélevés</text>
+            <text x="46" y="80" text-anchor="middle" dominant-baseline="central" font-family="DM Sans,sans-serif" font-size="15" font-weight="600" fill="#1A1A18">8,75 €</text>
+            <!-- HD : INCONNUE -->
+            <rect x="103" y="22" width="82" height="84" rx="7" fill="#EAF3DE" stroke="#3B6D11" stroke-width="2" stroke-dasharray="5 3"/>
+            <text x="144" y="52" text-anchor="middle" dominant-baseline="central" font-family="DM Sans,sans-serif" font-size="9" fill="#3B6D11">Taux (%)</text>
+            <text x="144" y="84" text-anchor="middle" dominant-baseline="central" font-family="DM Sans,sans-serif" font-size="26" font-weight="600" fill="#173404">?</text>
+            <!-- BG -->
+            <rect x="5" y="121" width="82" height="80" rx="7" fill="#F1EFE8" stroke="#D3D1C7" stroke-width="0.5"/>
+            <text x="46" y="149" text-anchor="middle" dominant-baseline="central" font-family="DM Sans,sans-serif" font-size="9" fill="#888780">Montant total</text>
+            <text x="46" y="175" text-anchor="middle" dominant-baseline="central" font-family="DM Sans,sans-serif" font-size="15" font-weight="600" fill="#1A1A18">350 €</text>
+            <!-- BD -->
+            <rect x="103" y="121" width="82" height="80" rx="7" fill="#F1EFE8" stroke="#D3D1C7" stroke-width="0.5"/>
+            <text x="144" y="175" text-anchor="middle" dominant-baseline="central" font-family="DM Sans,sans-serif" font-size="15" font-weight="600" fill="#1A1A18">100 %</text>
+            <line x1="5" y1="22" x2="185" y2="200" stroke="#3B6D11" stroke-width="0.7" stroke-dasharray="3 3" opacity="0.3"/>
+            <line x1="185" y1="22" x2="5" y2="200" stroke="#3B6D11" stroke-width="0.7" stroke-dasharray="3 3" opacity="0.3"/>
+          </svg>
+          <div class="fpill" style="background:var(--gl);color:var(--gd)">
+            <strong>? = 8,75 × 100 ÷ 350</strong>
+            Frais × 100 ÷ Montant
+          </div>
+        </div>
+
+        <div>
+          <div class="sit-block" style="background:var(--gl);border-left:3px solid var(--g)">
+            <div class="sit-lbl" style="color:var(--g)">Mise en situation</div>
+            Mme Renaud vous appelle : elle a effectué un <strong>virement de 350 €</strong> vers l'Espagne et constate <strong>8,75 €</strong> de frais sur son relevé. Elle vous demande quel taux lui a été appliqué pour vérifier si c'est conforme aux conditions générales.<br><br>
+            <strong>Question :</strong> Retrouvez le taux de commission appliqué à ce virement.
+          </div>
+
+          <div class="saisie-lbl">Votre réponse :</div>
+          <div class="sq" id="c2s1">
+            <div class="ql"><strong>Taux de commission</strong>8,75 × 100 ÷ 350 = ?</div>
+            <input type="text" id="c2r1" placeholder="0,0" oninput="clr('c2s1','c2fi1')">
+            <span class="unit">%</span><span class="fi" id="c2fi1"></span>
+          </div>
+
+          <div class="score-msg" id="c2msg"></div>
+          <div class="btn-row">
+            <button class="btn" style="background:var(--g);color:#fff;border-color:var(--g)" onclick="checkCas(2)">✓ Vérifier</button>
+            <button class="btn" style="background:#fff;color:var(--txt2);border-color:var(--grm)" onclick="toggleC('c2corr')">Voir la correction</button>
+            <button class="btn" style="background:#fff;color:var(--txt3);border-color:var(--grm)" onclick="resetCas(2)">↺ Recommencer</button>
+          </div>
+          <div class="corr-block" id="c2corr">
+            <div class="ch" style="background:var(--g)">✓ Correction</div>
+            <div class="cs"><strong>Calcul :</strong> 8,75 × 100 ÷ 350 = <strong>2,5 %</strong></div>
+            <div class="cs">On multiplie les deux cases connues face à face (8,75 € et 100 %), puis on divise par la case en face de l'inconnue (350 €).</div>
+            <div class="rb" style="background:var(--gd)">✓ Taux appliqué : 2,5 % — Conforme aux conditions générales</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ CAS 3 ══ -->
+  <div class="panel" id="cas2">
+    <div class="cas-card">
+      <span class="cas-badge" style="background:var(--al);color:var(--ad)">Cas 3</span>
+      <div class="cas-title" style="color:var(--ad)">Trouver le montant de base</div>
+      <div class="cas-sub">On connaît les frais prélevés et le taux. L'inconnue est le montant sur lequel la commission a été calculée.</div>
+
+      <div class="cas-body">
+        <div>
+          <svg width="190" height="215" viewBox="0 0 190 215" xmlns="http://www.w3.org/2000/svg">
+            <text x="47" y="14" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" font-weight="600" fill="#5F5E5A">(€)</text>
+            <text x="143" y="14" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" font-weight="600" fill="#5F5E5A">(%)</text>
+            <line x1="95" y1="20" x2="95" y2="206" stroke="#D3D1C7" stroke-width="1.3"/>
+            <line x1="5" y1="113" x2="185" y2="113" stroke="#D3D1C7" stroke-width="1.3"/>
+            <circle cx="95" cy="113" r="4" fill="#854F0B"/>
+            <!-- HG -->
+            <rect x="5" y="22" width="82" height="84" rx="7" fill="#F1EFE8" stroke="#D3D1C7" stroke-width="0.5"/>
+            <text x="46" y="50" text-anchor="middle" dominant-baseline="central" font-family="DM Sans,sans-serif" font-size="9" fill="#888780">Frais prélevés</text>
+            <text x="46" y="80" text-anchor="middle" dominant-baseline="central" font-family="DM Sans,sans-serif" font-size="15" font-weight="600" fill="#1A1A18">9 €</text>
+            <!-- HD -->
+            <rect x="103" y="22" width="82" height="84" rx="7" fill="#F1EFE8" stroke="#D3D1C7" stroke-width="0.5"/>
+            <text x="144" y="50" text-anchor="middle" dominant-baseline="central" font-family="DM Sans,sans-serif" font-size="9" fill="#888780">Taux frais</text>
+            <text x="144" y="80" text-anchor="middle" dominant-baseline="central" font-family="DM Sans,sans-serif" font-size="15" font-weight="600" fill="#1A1A18">3 %</text>
+            <!-- BG : INCONNUE -->
+            <rect x="5" y="121" width="82" height="80" rx="7" fill="#FAEEDA" stroke="#854F0B" stroke-width="2" stroke-dasharray="5 3"/>
+            <text x="46" y="143" text-anchor="middle" dominant-baseline="central" font-family="DM Sans,sans-serif" font-size="9" fill="#854F0B">Montant total</text>
+            <text x="46" y="173" text-anchor="middle" dominant-baseline="central" font-family="DM Sans,sans-serif" font-size="26" font-weight="600" fill="#412402">?</text>
+            <!-- BD -->
+            <rect x="103" y="121" width="82" height="80" rx="7" fill="#F1EFE8" stroke="#D3D1C7" stroke-width="0.5"/>
+            <text x="144" y="175" text-anchor="middle" dominant-baseline="central" font-family="DM Sans,sans-serif" font-size="15" font-weight="600" fill="#1A1A18">100 %</text>
+            <line x1="5" y1="22" x2="185" y2="200" stroke="#854F0B" stroke-width="0.7" stroke-dasharray="3 3" opacity="0.3"/>
+            <line x1="185" y1="22" x2="5" y2="200" stroke="#854F0B" stroke-width="0.7" stroke-dasharray="3 3" opacity="0.3"/>
+          </svg>
+          <div class="fpill" style="background:var(--al);color:var(--ad)">
+            <strong>? = 9 × 100 ÷ 3</strong>
+            Frais × 100 ÷ Taux
+          </div>
+        </div>
+
+        <div>
+          <div class="sit-block" style="background:var(--al);border-left:3px solid var(--a)">
+            <div class="sit-lbl" style="color:var(--a)">Mise en situation</div>
+            M. Garcia conteste son relevé bancaire : il voit <strong>9 €</strong> débités comme frais de retrait au distributeur automatique d'une autre banque. Le tarif affiché est de <strong>3 %</strong> par opération.<br><br>
+            Il vous demande : sur quel montant ont-ils calculé ces frais ? Quel est le montant que j'ai retiré ?<br><br>
+            <strong>Question :</strong> Retrouvez le montant retiré par M. Garcia.
+          </div>
+
+          <div class="saisie-lbl">Votre réponse :</div>
+          <div class="sq" id="c3s1">
+            <div class="ql"><strong>Montant retiré</strong>9 × 100 ÷ 3 = ?</div>
+            <input type="text" id="c3r1" placeholder="0" oninput="clr('c3s1','c3fi1')">
+            <span class="unit">€</span><span class="fi" id="c3fi1"></span>
+          </div>
+
+          <div class="score-msg" id="c3msg"></div>
+          <div class="btn-row">
+            <button class="btn" style="background:var(--a);color:#fff;border-color:var(--a)" onclick="checkCas(3)">✓ Vérifier</button>
+            <button class="btn" style="background:#fff;color:var(--txt2);border-color:var(--grm)" onclick="toggleC('c3corr')">Voir la correction</button>
+            <button class="btn" style="background:#fff;color:var(--txt3);border-color:var(--grm)" onclick="resetCas(3)">↺ Recommencer</button>
+          </div>
+          <div class="corr-block" id="c3corr">
+            <div class="ch" style="background:var(--g)">✓ Correction</div>
+            <div class="cs"><strong>Calcul :</strong> 9 × 100 ÷ 3 = <strong>300 €</strong></div>
+            <div class="cs">On multiplie les deux cases connues face à face (9 € et 100 %), puis on divise par le taux (3 %) qui est en face de l'inconnue.</div>
+            <div class="rb" style="background:var(--ad)">✓ Montant retiré par M. Garcia : 300 €</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MEMO RECAP -->
+  <div class="memo">
+    <div class="memo-item">
+      <div class="memo-lbl">Cherche les frais €</div>
+      <div class="memo-val">Montant × Taux ÷ 100</div>
+    </div>
+    <div class="memo-item" style="border-left:0.5px solid var(--grm);border-right:0.5px solid var(--grm)">
+      <div class="memo-lbl">Cherche le taux %</div>
+      <div class="memo-val">Frais × 100 ÷ Montant</div>
+    </div>
+    <div class="memo-item">
+      <div class="memo-lbl">Cherche le montant €</div>
+      <div class="memo-val">Frais × 100 ÷ Taux</div>
+    </div>
+  </div>
+
+  <div class="foot">Mallette pédagogique BTS Banque · Fiche 6/7 · Produit en croix</div>
+</div>
+
+<script>
+const tabs=document.querySelectorAll('.tab');
+const panels=document.querySelectorAll('.panel');
+const tabClasses=['active-b','active-g','active-a'];
+
+function showCas(n){
+  panels.forEach(p=>p.classList.remove('active'));
+  tabs.forEach((t,i)=>{t.classList.remove('active-b','active-g','active-a');});
+  panels[n].classList.add('active');
+  tabs[n].classList.add(tabClasses[n]);
+}
+// init tab 0
+tabs[0].classList.add('active-b');
+
+function clr(sqId,fiId){
+  document.getElementById(sqId).classList.remove('ok','ko');
+  document.getElementById(fiId).textContent='';
+}
+function toggleC(id){document.getElementById(id).classList.toggle('open');}
+
+const ANS={
+  1:{1:['4,625','4.625','4,63','4.63'],2:['4,63','4.63','4,625','4.625'],3:['6,13','6.13']},
+  2:{1:['2,5','2.5','2,50','2.50']},
+  3:{1:['300','300,00','300.00']}
+};
+
+function norm(v){return v.trim().replace('.',',').replace(/\s/g,'');}
+function isOk(cas,q,val){
+  const arr=ANS[cas][q];
+  return arr.includes(val)||arr.map(x=>x.replace(',','.')).includes(val.replace(',','.'));
+}
+
+function checkCas(cas){
+  const qs=cas===1?[1,2,3]:[1];
+  let ok=0,tot=qs.length;
+  qs.forEach(q=>{
+    const val=norm(document.getElementById('c'+cas+'r'+q).value);
+    if(!val)return;
+    const sq=document.getElementById('c'+cas+'s'+q);
+    const fi=document.getElementById('c'+cas+'fi'+q);
+    if(isOk(cas,q,val)){sq.classList.add('ok');sq.classList.remove('ko');fi.textContent='✓';ok++;}
+    else{sq.classList.add('ko');sq.classList.remove('ok');fi.textContent='✗';}
+  });
+  const msg=document.getElementById('c'+cas+'msg');
+  msg.classList.add('show');
+  if(ok===tot){msg.classList.add('ok');msg.textContent='Parfait ! '+(tot>1?'Toutes les étapes sont correctes':'Bonne réponse')+' ✓';}
+  else{msg.classList.remove('ok');msg.textContent=ok+' / '+tot+' correctes. Vérifiez les cases en rouge.';}
+}
+
+function resetCas(cas){
+  const qs=cas===1?[1,2,3]:[1];
+  qs.forEach(q=>{
+    document.getElementById('c'+cas+'r'+q).value='';
+    clr('c'+cas+'s'+q,'c'+cas+'fi'+q);
+  });
+  const msg=document.getElementById('c'+cas+'msg');
+  msg.classList.remove('show','ok');
+  document.getElementById('c'+cas+'corr').classList.remove('open');
+}
+</script>
+</body>
+</html>

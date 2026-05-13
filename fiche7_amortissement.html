@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fiche 7 — Tableau d'amortissement · BTS Banque</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--b:#185FA5;--bl:#E6F1FB;--bd:#042C53;--bm:#B5D4F4;--g:#3B6D11;--gl:#EAF3DE;--gd:#173404;--gm:#C0DD97;--a:#854F0B;--al:#FAEEDA;--ad:#412402;--am:#FAC775;--grl:#F1EFE8;--grm:#D3D1C7;--txt:#1A1A18;--txt2:#5F5E5A;--txt3:#888780;--r:10px;--red:#A32D2D;--redl:#FCEBEB}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:#F5F6F8;color:var(--txt);padding:28px 18px}
+.page{max-width:780px;margin:0 auto}
+.header{background:var(--bd);border-radius:14px;padding:26px 30px;margin-bottom:20px;position:relative;overflow:hidden}
+.header::before{content:'';position:absolute;top:-40px;right:-40px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.04)}
+.num{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--bm);margin-bottom:5px}
+.title{font-family:'DM Serif Display',serif;font-size:26px;color:#fff;line-height:1.2;margin-bottom:5px}
+.sub{font-size:12px;color:rgba(255,255,255,.5)}
+
+.enonce{background:#fff;border:0.5px solid var(--grm);border-radius:var(--r);padding:16px 18px;margin-bottom:14px}
+.enonce-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--bl);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--b);flex-shrink:0}
+.et{font-size:14px;font-weight:600}
+.es{font-size:11px;color:var(--txt3)}
+.eb{font-size:12px;color:var(--txt2);line-height:1.65;margin-bottom:10px}
+.eb strong{color:var(--txt);font-weight:600}
+.dg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.dc{background:var(--grl);border-radius:8px;padding:8px 10px;text-align:center}
+.dcl{font-size:10px;color:var(--txt3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+.dcv{font-size:14px;font-weight:600}
+
+/* VISUEL FORMULE ENCHAÎNEMENT */
+.formule-visuel{background:#fff;border:0.5px solid var(--grm);border-radius:var(--r);padding:16px 18px;margin-bottom:14px}
+.fv-title{font-size:13px;font-weight:600;color:var(--txt);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.fv-title::before{content:'';display:inline-block;width:4px;height:16px;background:var(--b);border-radius:2px}
+.formules-row{background:var(--bl);border-radius:var(--r);padding:12px 14px;margin-bottom:12px}
+.fr{font-size:12px;color:var(--bd);line-height:1.8}
+.fr strong{font-weight:600}
+
+.chain{display:flex;align-items:stretch;gap:0;overflow-x:auto;padding-bottom:4px;margin-bottom:4px}
+.chain-month{flex:1;min-width:140px;background:#fff;border:1px solid var(--grm);border-radius:var(--r);padding:10px 10px;position:relative}
+.chain-month.m1{border-color:var(--b);background:var(--bl)}
+.chain-month.m2{border-color:var(--g);background:var(--gl)}
+.chain-month.m3{border-color:var(--a);background:var(--al)}
+.chain-month.m4{border-color:#993556;background:#FBEAF0}
+.cm-title{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.m1 .cm-title{color:var(--bd)} .m2 .cm-title{color:var(--gd)} .m3 .cm-title{color:var(--ad)} .m4 .cm-title{color:#4B1528}
+.cm-row{font-size:11px;line-height:1.7;color:var(--txt2)}
+.cm-row strong{font-weight:600;color:var(--txt)}
+.cm-crd{font-size:12px;font-weight:600;padding:5px 8px;border-radius:6px;text-align:center;margin-top:6px}
+.m1 .cm-crd{background:var(--bm);color:var(--bd)} .m2 .cm-crd{background:var(--gm);color:var(--gd)} .m3 .cm-crd{background:var(--am);color:var(--ad)} .m4 .cm-crd{background:#F4C0D1;color:#4B1528}
+
+.chain-arrow{display:flex;align-items:center;padding:0 4px;color:var(--txt3);font-size:18px;flex-shrink:0}
+
+.key-rule{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.kr{background:var(--grl);border-radius:8px;padding:8px 10px;text-align:center}
+.kr-lbl{font-size:10px;color:var(--txt3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.kr-val{font-size:11px;font-weight:600;color:var(--txt);line-height:1.4}
+
+/* TABLEAU */
+.tab-wrap{overflow-x:auto;margin-bottom:10px}
+table{width:100%;border-collapse:collapse;table-layout:fixed;min-width:560px}
+th{background:var(--b);color:#fff;font-size:11px;font-weight:600;padding:9px 6px;text-align:center;border:0.5px solid #0C447C}
+td{border:0.5px solid var(--grm);padding:7px 4px;text-align:center;font-size:12px;background:#fff}
+tr:nth-child(even) td{background:var(--grl)}
+tr.lrow td{background:var(--bd);color:#fff;font-weight:600}
+td.giv{background:var(--grl)}
+td.ok2{background:var(--gl)!important} td.ko2{background:var(--redl)!important}
+td input{width:100%;border:none;background:transparent;text-align:center;font-size:12px;color:var(--txt);font-family:'DM Sans',sans-serif;padding:0;outline:none}
+td input::placeholder{color:var(--txt3)}
+td input:focus{background:var(--al);border-radius:3px}
+td.ok2 input{color:var(--gd);font-weight:600} td.ko2 input{color:var(--red);font-weight:600}
+td.giv input{color:var(--txt);font-weight:600;cursor:default}
+tr.lrow td input{color:#fff;font-weight:600}
+
+.score-bar{height:5px;background:var(--grm);border-radius:3px;overflow:hidden;margin-bottom:5px}
+.score-fill{height:100%;background:var(--g);border-radius:3px;transition:width .4s}
+.hint{font-size:11px;color:var(--txt3);margin-bottom:10px}
+
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:8px 16px;border:1px solid var(--grm);border-radius:20px;background:#fff;color:var(--txt2);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s}
+.btn:hover{background:var(--grl)}
+.btn.primary{background:var(--b);color:#fff;border-color:var(--b)}.btn.primary:hover{background:var(--bd)}
+
+.corr-block{display:none;border:0.5px solid var(--gm);border-radius:var(--r);overflow:hidden;margin-top:4px}
+.corr-block.open{display:block}
+.ch{background:var(--g);color:#fff;padding:9px 14px;font-size:12px;font-weight:600}
+.ct table th{background:var(--g);border-color:var(--gd)}
+.ct tr.lrow td{background:var(--gd)}
+.notes{background:var(--gl);padding:10px 14px;border-top:0.5px solid var(--gm)}
+.notes-t{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--g);margin-bottom:5px}
+.notes-b{font-size:12px;color:var(--gd);line-height:1.7}.notes-b strong{font-weight:600}
+.foot{text-align:center;font-size:11px;color:var(--txt3);margin-top:24px;padding-top:12px;border-top:0.5px solid var(--grm)}
+@media(max-width:480px){.dg{grid-template-columns:1fr 1fr}.key-rule{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="header">
+    <div class="num">Fiche 7 · Tableau d'amortissement · BTS Banque 1ère année</div>
+    <div class="title">Amortissement d'un<br>crédit automobile</div>
+    <div class="sub">Annuités constantes · Enchaînement des mois · Tableau à compléter</div>
+  </div>
+
+  <!-- ÉNONCÉ -->
+  <div class="enonce">
+    <div class="enonce-head">
+      <div class="avatar">LB</div>
+      <div><div class="et">M. Lucas Bernard — Crédit Peugeot 208</div>
+      <div class="es">Cas pratique — tableau d'amortissement à compléter</div></div>
+    </div>
+    <div class="eb">M. Lucas Bernard souhaite financer l'achat d'une <strong>Peugeot 208</strong> d'occasion. Voici les conditions du crédit :</div>
+    <div class="dg">
+      <div class="dc"><div class="dcl">Capital</div><div class="dcv">10 000 €</div></div>
+      <div class="dc"><div class="dcl">Taux annuel</div><div class="dcv">6 %</div></div>
+      <div class="dc"><div class="dcl">Durée</div><div class="dcv">4 mois</div></div>
+      <div class="dc"><div class="dcl">Mensualité</div><div class="dcv">234,85 €</div></div>
+    </div>
+    <div style="font-size:11px;color:var(--txt2);margin-top:10px;line-height:1.6">Taux mensuel : 6 % ÷ 12 = <strong>0,5 %</strong> (soit 0,005). <strong>Travail à faire :</strong> complétez les lignes 2, 3 et 4 du tableau.</div>
+  </div>
+
+  <!-- VISUEL FORMULE ENCHAÎNEMENT -->
+  <div class="formule-visuel">
+    <div class="fv-title">Comment calculer chaque mois : les 3 formules à appliquer dans l'ordre</div>
+
+    <div class="formules-row">
+      <div class="fr">
+        <strong>① Intérêts du mois</strong> = Capital restant dû <em>début</em> × 0,005 &nbsp;(taux mensuel de 0,5 %)<br>
+        <strong>② Capital remboursé</strong> = Mensualité (234,85 €) − Intérêts calculés en ①<br>
+        <strong>③ Capital restant dû fin</strong> = Capital restant dû <em>début</em> − Capital remboursé en ②<br>
+        <span style="color:var(--b);font-weight:600">→ Le capital restant dû fin du mois M devient le capital restant dû début du mois M+1</span>
+      </div>
+    </div>
+
+    <!-- CHAÎNE VISUELLE MOIS PAR MOIS -->
+    <div style="font-size:11px;font-weight:600;color:var(--txt3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">Exemple avec le mois 1 → mois 2 → mois 3 → mois 4</div>
+    <div class="chain">
+      <div class="chain-month m1">
+        <div class="cm-title">Mois 1 (donné)</div>
+        <div class="cm-row">CRD début : <strong>10 000 €</strong></div>
+        <div class="cm-row">× 0,005 = <strong>50,00 €</strong> intérêts</div>
+        <div class="cm-row">234,85 − 50 = <strong>184,85 €</strong> capital</div>
+        <div class="cm-crd">CRD fin : 9 815,15 €</div>
+      </div>
+      <div class="chain-arrow">→</div>
+      <div class="chain-month m2">
+        <div class="cm-title">Mois 2 (à calculer)</div>
+        <div class="cm-row">CRD début : <strong>9 815,15 €</strong></div>
+        <div class="cm-row">× 0,005 = <strong>49,08 €</strong> intérêts</div>
+        <div class="cm-row">234,85 − 49,08 = <strong>185,77 €</strong></div>
+        <div class="cm-crd">CRD fin : 9 629,38 €</div>
+      </div>
+      <div class="chain-arrow">→</div>
+      <div class="chain-month m3">
+        <div class="cm-title">Mois 3 (à calculer)</div>
+        <div class="cm-row">CRD début : <strong>9 629,38 €</strong></div>
+        <div class="cm-row">× 0,005 = <strong>48,15 €</strong> intérêts</div>
+        <div class="cm-row">234,85 − 48,15 = <strong>186,70 €</strong></div>
+        <div class="cm-crd">CRD fin : 9 442,68 €</div>
+      </div>
+      <div class="chain-arrow">→</div>
+      <div class="chain-month m4">
+        <div class="cm-title">Mois 4 (à calculer)</div>
+        <div class="cm-row">CRD début : <strong>9 442,68 €</strong></div>
+        <div class="cm-row">× 0,005 = <strong>47,21 €</strong> intérêts</div>
+        <div class="cm-row">234,85 − 47,21 = <strong>187,64 €</strong></div>
+        <div class="cm-crd">CRD fin : 0 €</div>
+      </div>
+    </div>
+
+    <div class="key-rule">
+      <div class="kr"><div class="kr-lbl">Règle clé</div><div class="kr-val">Les intérêts <strong>diminuent</strong> chaque mois</div></div>
+      <div class="kr"><div class="kr-lbl">Règle clé</div><div class="kr-val">Le capital remboursé <strong>augmente</strong> chaque mois</div></div>
+      <div class="kr"><div class="kr-lbl">Règle clé</div><div class="kr-val">La mensualité reste <strong>constante</strong> : 234,85 €</div></div>
+    </div>
+  </div>
+
+  <!-- TABLEAU À COMPLÉTER -->
+  <div style="font-size:13px;font-weight:600;color:var(--txt);margin-bottom:8px">À vous ! Complétez le tableau (cases blanches) :</div>
+  <div class="tab-wrap">
+    <table id="t-s">
+      <thead><tr>
+        <th style="width:8%">Mois</th>
+        <th style="width:22%">Capital restant dû début (€)</th>
+        <th style="width:17%">Mensualité (€)</th>
+        <th style="width:18%">Intérêts (€)</th>
+        <th style="width:18%">Capital remboursé (€)</th>
+        <th style="width:17%">Capital restant dû fin (€)</th>
+      </tr></thead>
+      <tbody id="tbody-s"></tbody>
+    </table>
+  </div>
+
+  <div class="score-bar"><div class="score-fill" id="sfill" style="width:0"></div></div>
+  <div class="hint" id="hint">Remplissez les cases blanches en vous aidant du schéma ci-dessus.</div>
+
+  <div class="btn-row">
+    <button class="btn primary" onclick="check()">✓ Vérifier mes réponses</button>
+    <button class="btn" onclick="showCorr()">Voir la correction complète</button>
+    <button class="btn" onclick="reset()">↺ Recommencer</button>
+  </div>
+
+  <div class="corr-block" id="corr">
+    <div class="ch">✓ Correction complète — tableau d'amortissement</div>
+    <div class="ct tab-wrap">
+      <table id="t-c">
+        <thead><tr>
+          <th style="width:8%">Mois</th>
+          <th style="width:22%">Capital restant dû début (€)</th>
+          <th style="width:17%">Mensualité (€)</th>
+          <th style="width:18%">Intérêts (€)</th>
+          <th style="width:18%">Capital remboursé (€)</th>
+          <th style="width:17%">Capital restant dû fin (€)</th>
+        </tr></thead>
+        <tbody id="tbody-c"></tbody>
+      </table>
+    </div>
+    <div class="notes">
+      <div class="notes-t">Points clés de la correction</div>
+      <div class="notes-b">
+        <strong>Mois 1 :</strong> 10 000 × 0,005 = 50,00 € · 234,85 − 50,00 = 184,85 € · CRD fin = 9 815,15 €<br>
+        <strong>Mois 2 :</strong> 9 815,15 × 0,005 = 49,08 € · 234,85 − 49,08 = 185,77 € · CRD fin = 9 629,38 €<br>
+        <strong>Mois 3 :</strong> 9 629,38 × 0,005 = 48,15 € · 234,85 − 48,15 = 186,70 € · CRD fin = 9 442,68 €<br>
+        <strong>Mois 4 :</strong> 9 442,68 × 0,005 = 47,21 € · 234,85 − 47,21 = 187,64 € · CRD fin = 0 €<br>
+        <strong>Observation :</strong> chaque mois, les intérêts baissent car le capital restant dû diminue. La part de capital remboursé augmente en proportion — c'est tout le principe de l'amortissement à annuités constantes.
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">Mallette pédagogique BTS Banque · Fiche 7/7 · Tableau d'amortissement</div>
+</div>
+
+<script>
+const MENS=234.85,TAUX=0.005,N=4;
+function buildData(){
+  let rows=[],crd=10000;
+  for(let i=1;i<=N;i++){
+    let int=parseFloat((crd*TAUX).toFixed(2));
+    let cap=parseFloat((MENS-int).toFixed(2));
+    let fin=i===N?0:parseFloat((crd-cap).toFixed(2));
+    rows.push({m:i,crd,mens:MENS,int,cap,fin});
+    crd=fin;
+  }
+  return rows;
+}
+const DATA=buildData();
+// Mois 1 : tout donné. Mois 2 : CRD début + mensualité donnés. Mois 3,4 : mensualité donnée
+const GIVEN={1:[0,1,2,3,4,5],2:[0,1],3:[1],4:[1]};
+function fmt(v){return v.toFixed(2).replace('.',',')}
+
+function buildStudent(){
+  const tb=document.getElementById('tbody-s');tb.innerHTML='';
+  DATA.forEach(row=>{
+    const giv=GIVEN[row.m]||[];
+    const vals=[row.crd,row.mens,row.int,row.cap,row.fin];
+    const tr=document.createElement('tr');
+    if(row.m===N)tr.className='lrow';
+    const tn=document.createElement('td');tn.textContent=row.m;tn.style.fontWeight='600';tr.appendChild(tn);
+    vals.forEach((v,ci)=>{
+      const td=document.createElement('td');
+      const isG=giv.includes(ci)||(row.m===N&&ci===4);
+      if(isG){
+        td.className='giv';
+        const inp=document.createElement('input');
+        inp.type='text';inp.value=fmt(v);inp.readOnly=true;inp.tabIndex=-1;td.appendChild(inp);
+      } else {
+        const inp=document.createElement('input');
+        inp.type='text';inp.placeholder='...';
+        inp.setAttribute('data-ans',fmt(v));
+        inp.addEventListener('input',()=>td.classList.remove('ok2','ko2'));
+        td.appendChild(inp);
+      }
+      tr.appendChild(td);
+    });
+    tb.appendChild(tr);
+  });
+}
+function buildCorr(){
+  const tb=document.getElementById('tbody-c');tb.innerHTML='';
+  DATA.forEach(row=>{
+    const tr=document.createElement('tr');
+    if(row.m===N)tr.className='lrow';
+    [row.m,row.crd,row.mens,row.int,row.cap,row.fin].forEach((v,i)=>{
+      const td=document.createElement('td');td.textContent=i===0?v:fmt(v);
+      if(i>0)td.style.fontWeight='600';tr.appendChild(td);
+    });
+    tb.appendChild(tr);
+  });
+}
+function check(){
+  const inputs=document.querySelectorAll('#tbody-s input:not([readonly])');
+  let tot=0,ok=0;
+  inputs.forEach(inp=>{
+    const ans=inp.getAttribute('data-ans');
+    const val=inp.value.trim().replace('.',',');
+    tot++;const td=inp.parentElement;
+    if(val===ans||val===ans.replace(',','.')){td.classList.add('ok2');td.classList.remove('ko2');ok++;}
+    else if(val!==''){td.classList.add('ko2');td.classList.remove('ok2');}
+  });
+  const pct=tot>0?Math.round(ok/tot*100):0;
+  document.getElementById('sfill').style.width=pct+'%';
+  document.getElementById('hint').textContent=ok===tot?`Parfait ! Les ${tot} cases sont toutes correctes ✓`:`${ok} / ${tot} cases correctes. Cases en rouge = à revoir.`;
+}
+function showCorr(){buildCorr();document.getElementById('corr').classList.toggle('open');}
+function reset(){
+  document.getElementById('corr').classList.remove('open');
+  document.getElementById('sfill').style.width='0';
+  document.getElementById('hint').textContent='Remplissez les cases blanches en vous aidant du schéma ci-dessus.';
+  buildStudent();
+}
+buildStudent();
+</script>
+</body>
+</html>
