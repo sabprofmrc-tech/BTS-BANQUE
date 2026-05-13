@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fiche 3 — TAEG · BTS Banque</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--a:#854F0B;--al:#FAEEDA;--ad:#412402;--am:#FAC775;--g:#3B6D11;--gl:#EAF3DE;--gm:#C0DD97;--grl:#F1EFE8;--grm:#D3D1C7;--txt:#1A1A18;--txt2:#5F5E5A;--txt3:#888780;--r:10px;--red:#A32D2D;--redl:#FCEBEB}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:#FAF6F0;color:var(--txt);padding:28px 18px}
+.page{max-width:740px;margin:0 auto}
+.header{background:var(--ad);border-radius:14px;padding:26px 30px;margin-bottom:22px;position:relative;overflow:hidden}
+.header::before{content:'';position:absolute;top:-40px;right:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.04)}
+.num{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--am);margin-bottom:5px}
+.title{font-family:'DM Serif Display',serif;font-size:26px;color:#fff;line-height:1.2;margin-bottom:5px}
+.sub{font-size:12px;color:rgba(255,255,255,.5)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.card{background:#fff;border:0.5px solid var(--grm);border-radius:var(--r);padding:16px 18px;margin-bottom:14px}
+.lbl{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--txt3);margin-bottom:8px}
+.fbox{background:var(--al);border:1.5px solid var(--a);border-radius:var(--r);padding:14px;text-align:center;margin:8px 0}
+.fbox .f{font-family:'DM Serif Display',serif;font-size:14px;color:var(--ad);line-height:1.4}
+.fbox .fs{font-size:11px;color:var(--a);font-weight:500;margin-top:4px}
+.incl{display:flex;flex-direction:column;gap:5px}
+.incl-row{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--txt2)}
+.ico{font-size:13px;font-weight:700}.ico.yes{color:var(--g)}.ico.no{color:var(--red)}
+.sit{border-left:3px solid var(--a);background:var(--al);padding:12px 14px;border-radius:0 var(--r) var(--r) 0;font-size:12px;line-height:1.7;margin-bottom:10px}
+.sit strong{font-weight:600}
+.alert{background:var(--al);border:1px solid var(--am);border-radius:var(--r);padding:10px 14px;font-size:12px;color:var(--ad);margin-bottom:14px;line-height:1.6}
+.alert strong{font-weight:600}
+.etag{display:inline-block;font-size:10px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;background:var(--ad);color:#fff;padding:3px 10px;border-radius:20px;margin-bottom:8px}
+.ebox{background:var(--grl);border-radius:var(--r);padding:14px 16px;font-size:12px;line-height:1.7;margin-bottom:14px}
+.ebox strong{font-weight:600}
+.saisie-lbl{font-size:12px;font-weight:600;color:var(--txt);margin-bottom:8px}
+.sub-qs{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.sq{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--grm);border-radius:var(--r);padding:10px 14px;transition:all .2s}
+.sq .ql{font-size:12px;color:var(--txt2);flex:1;line-height:1.4}.sq .ql strong{color:var(--txt);font-weight:600;display:block;margin-bottom:1px}
+.sq input{width:110px;border:1px solid var(--grm);border-radius:6px;padding:6px 8px;font-size:13px;font-weight:500;text-align:right;font-family:'DM Sans',sans-serif;background:var(--grl);color:var(--txt);outline:none;transition:border-color .2s}
+.sq input:focus{border-color:var(--a);background:#fff}
+.sq .unit{font-size:12px;color:var(--txt3)}
+.sq .fi{font-size:16px;min-width:20px;text-align:center}
+.sq.ok{border-color:var(--g);background:var(--gl)}.sq.ok input{border-color:var(--g);color:var(--g)}
+.sq.ko{border-color:var(--red);background:var(--redl)}.sq.ko input{border-color:var(--red);color:var(--red)}
+.score-msg{font-size:12px;padding:8px 12px;border-radius:var(--r);background:var(--grl);display:none;margin-bottom:10px}
+.score-msg.show{display:block}.score-msg.ok{background:var(--gl);color:var(--g);font-weight:600}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.btn{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:8px 16px;border-radius:20px;cursor:pointer;border:1px solid;font-family:'DM Sans',sans-serif;transition:all .15s}
+.bc{background:var(--a);color:#fff;border-color:var(--a)}.bc:hover{background:var(--ad)}
+.bv{background:#fff;color:var(--txt2);border-color:var(--grm)}.bv:hover{background:var(--grl)}
+.br{background:#fff;color:var(--txt3);border-color:var(--grm)}.br:hover{background:var(--grl)}
+.corr-block{display:none;border:1px solid var(--gm);border-radius:var(--r);overflow:hidden}
+.corr-block.open{display:block}
+.ch{background:var(--g);color:#fff;padding:9px 14px;font-size:12px;font-weight:600}
+.cs{font-size:12px;padding:8px 14px;border-bottom:0.5px solid var(--grm);color:var(--txt2);line-height:1.6;background:#fff}
+.cs:last-child{border-bottom:none}.cs strong{color:var(--txt);font-weight:600}
+.rb{background:var(--ad);color:#fff;padding:10px 14px;text-align:center;font-size:13px;font-weight:600}
+.note{font-size:11px;color:var(--txt2);font-style:italic;padding:8px 14px;background:var(--grl)}
+.foot{text-align:center;font-size:11px;color:var(--txt3);margin-top:28px;padding-top:14px;border-top:0.5px solid var(--grm)}
+@media(max-width:520px){.two{grid-template-columns:1fr}.sq{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="header">
+    <div class="num">Fiche 3 · Crédit · BTS Banque 1ère année</div>
+    <div class="title">Taux Effectif Global<br>(TEG / TAEG)</div>
+    <div class="sub">Crédit immobilier · Coût total · Comparaison d'offres</div>
+  </div>
+  <div class="two">
+    <div class="card" style="margin-bottom:0">
+      <div class="lbl">La formule</div>
+      <div class="fbox"><div class="f">TAEG = Coût total ÷ Capital × (365 ÷ durée jours) × 100</div><div class="fs">Intègre tous les frais obligatoires</div></div>
+      <div style="font-size:11px;color:var(--txt2);margin-top:8px;line-height:1.55">Le TAEG permet de comparer deux offres de crédit objectivement.</div>
+    </div>
+    <div class="card" style="margin-bottom:0">
+      <div class="lbl">Ce qui entre dans le TAEG</div>
+      <div class="incl">
+        <div class="incl-row"><span class="ico yes">✓</span><span>Intérêts sur toute la durée</span></div>
+        <div class="incl-row"><span class="ico yes">✓</span><span>Frais de dossier</span></div>
+        <div class="incl-row"><span class="ico yes">✓</span><span>Assurance emprunteur obligatoire</span></div>
+        <div class="incl-row"><span class="ico yes">✓</span><span>Garanties obligatoires</span></div>
+        <div class="incl-row"><span class="ico no">✗</span><span style="text-decoration:line-through;opacity:.6">Frais de notaire</span></div>
+        <div class="incl-row"><span class="ico no">✗</span><span style="text-decoration:line-through;opacity:.6">Assurances facultatives</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="lbl">Mise en situation</div>
+    <div class="sit">
+      <strong>Contexte :</strong> M. et Mme Leroy souhaitent emprunter <strong>150 000 €</strong> pour financer leur résidence principale sur <strong>15 ans (5 475 jours)</strong>.<br><br>
+      Conditions de votre offre :<br>
+      · Intérêts totaux sur la durée : <strong>36 000 €</strong><br>
+      · Frais de dossier : <strong>800 €</strong><br>
+      · Assurance emprunteur obligatoire (total) : <strong>4 200 €</strong>
+    </div>
+    <div class="alert"><strong>Rappel :</strong> Le taux nominal annoncé (taux d'intérêt pur) est toujours <strong>inférieur au TAEG</strong> qui intègre tous les frais. Comparez toujours les TAEG, jamais les taux nominaux seuls.</div>
+    <div style="font-size:11px;color:var(--txt2);font-style:italic">→ Le couple vous demande quel est le coût réel de leur crédit et le TAEG de votre offre.</div>
+  </div>
+
+  <div class="card">
+    <div class="etag">Cas pratique — à vous de jouer !</div>
+    <div class="ebox">
+      <strong>Question 1 :</strong> Calculez le coût total du crédit (tous frais obligatoires inclus).<br>
+      <strong>Question 2 :</strong> Calculez le TAEG de ce prêt.<br><br>
+      <em>Rappel formule TAEG = Coût total ÷ 150 000 × (365 ÷ 5 475) × 100</em>
+    </div>
+
+    <div class="saisie-lbl">Vos calculs :</div>
+    <div class="sub-qs">
+      <div class="sq" id="sq1">
+        <div class="ql"><strong>Q1 — Coût total du crédit</strong>36 000 + 800 + 4 200 = ?</div>
+        <input type="text" id="r1" placeholder="0" oninput="clr(1)">
+        <span class="unit">€</span>
+        <span class="fi" id="fi1"></span>
+      </div>
+      <div class="sq" id="sq2">
+        <div class="ql"><strong>Q2 — TAEG</strong>41 000 ÷ 150 000 × (365 ÷ 5 475) × 100 ≈ ?</div>
+        <input type="text" id="r2" placeholder="0,00" oninput="clr(2)">
+        <span class="unit">%</span>
+        <span class="fi" id="fi2"></span>
+      </div>
+    </div>
+
+    <div class="score-msg" id="smsg"></div>
+    <div class="btn-row">
+      <button class="btn bc" onclick="check()">✓ Vérifier mes réponses</button>
+      <button class="btn bv" onclick="toggleCorr()">Voir la correction détaillée</button>
+      <button class="btn br" onclick="resetAll()">↺ Recommencer</button>
+    </div>
+
+    <div class="corr-block" id="corr">
+      <div class="ch">✓ Correction étape par étape</div>
+      <div class="cs"><strong>Q1 — Coût total du crédit :</strong><br>36 000 + 800 + 4 200 = <strong>41 000 €</strong></div>
+      <div class="cs"><strong>Q2 — Calcul du TAEG :</strong><br>TAEG = 41 000 ÷ 150 000 × (365 ÷ 5 475) × 100<br>= 0,2733 × 0,06667 × 100 ≈ <strong>1,82 %</strong></div>
+      <div class="rb">✓ Coût total : 41 000 € — TAEG : ~1,82 %</div>
+      <div class="note">Note : en pratique, le TAEG est calculé par logiciel (méthode des flux actualisés). Cette formule simplifiée convient pour l'examen.</div>
+    </div>
+  </div>
+  <div class="foot">Mallette pédagogique BTS Banque · Fiche 3/7 · Calculs fondamentaux</div>
+</div>
+<script>
+const A={1:['41000','41 000','41000,00','41 000,00'],2:['1,82','1.82','1,8','1.8']};
+function n(v){return v.trim().replace('.',',').replace(/\s/g,'')}
+function match(i,val){return A[i].includes(val)||A[i].map(x=>x.replace(',','.')).includes(val.replace(',','.'))}
+function clr(i){document.getElementById('sq'+i).classList.remove('ok','ko');document.getElementById('fi'+i).textContent='';}
+function check(){
+  let ok=0;
+  [1,2].forEach(i=>{
+    const v=n(document.getElementById('r'+i).value);
+    if(!v)return;
+    const sq=document.getElementById('sq'+i),fi=document.getElementById('fi'+i);
+    if(match(i,v)){sq.classList.add('ok');sq.classList.remove('ko');fi.textContent='✓';ok++;}
+    else{sq.classList.add('ko');sq.classList.remove('ok');fi.textContent='✗';}
+  });
+  const msg=document.getElementById('smsg');msg.classList.add('show');
+  if(ok===2){msg.classList.add('ok');msg.textContent='Parfait ! Les deux réponses sont correctes ✓';}
+  else{msg.classList.remove('ok');msg.textContent=ok+' / 2 réponses correctes. Vérifiez les cases en rouge.';}
+}
+function toggleCorr(){document.getElementById('corr').classList.toggle('open');}
+function resetAll(){
+  [1,2].forEach(i=>{document.getElementById('r'+i).value='';clr(i);});
+  const m=document.getElementById('smsg');m.classList.remove('show','ok');
+  document.getElementById('corr').classList.remove('open');
+}
+</script>
+</body>
+</html>
